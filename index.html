@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal India - Home Electronics, Safety Devices &amp; Devotional Products</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; font-family: 'Outfit', sans-serif; }
+    * { box-sizing: border-box; }
+    .font-heading { font-family: 'Poppins', sans-serif; letter-spacing: -0.5px; }
+    .font-body { font-family: 'Outfit', sans-serif; }
+    
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+    @keyframes shimmer { 0%, 100% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
+    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes glow { 0%, 100% { box-shadow: 0 0 0px rgba(217, 119, 6, 0); } 50% { box-shadow: 0 0 12px rgba(217, 119, 6, 0.3); } }
+    
+    .fade-in { animation: fadeIn 0.6s ease-out forwards; opacity: 0; }
+    .fade-in-1 { animation-delay: 0.1s; }
+    .fade-in-2 { animation-delay: 0.2s; }
+    .fade-in-3 { animation-delay: 0.3s; }
+    .slide-up { animation: slideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; opacity: 0; }
+    .slide-down { animation: slideDown 0.6s ease-out forwards; }
+    .float-in { animation: float 3s ease-in-out infinite; }
+    .glow-pulse { animation: glow 2s ease-in-out infinite; }
+    
+    /* Product Cards */
+    .product-card { transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); transform: scale(1); }
+    .product-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 12px 32px rgba(0,0,0,0.12); }
+    .product-image { transition: transform 0.4s ease; }
+    .product-card:hover .product-image { transform: scale(1.15) rotate(2deg); }
+    
+    /* Navigation */
+    .nav-link { position: relative; font-weight: 600; transition: color 0.3s; }
+    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 3px; background: currentColor; transition: width 0.3s ease; }
+    .nav-link.active::after { width: 100%; }
+    
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    
+    /* Toast */
+    .toast { animation: slideUp 0.3s ease, slideDown 0.3s ease 3s forwards; }
+    
+    /* Badge */
+    .badge { font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 4px; }
+    .badge-new { background: #ff3b30; color: white; }
+    .badge-sale { background: #ff9500; color: white; }
+    .badge-bestseller { background: #34c759; color: white; }
+    
+    /* Rating Stars */
+    .star { color: #fbbf24; }
+    .star-empty { color: #e5e7eb; }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .font-heading { font-size: 1.3rem !important; }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="font-body" style="background: #f8fafc; color: #1e293b;">
+  <div id="app-root" class="w-full h-full overflow-auto">
+   <div id="toast-container" style="position:fixed; bottom:24px; right:24px; z-index:9999;"></div><!-- Navigation -->
+   <nav id="main-nav" style="position:sticky; top:0; z-index:100; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.06); border-bottom:1px solid #e5e7eb;">
+    <div style="max-width:1400px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between;">
+     <div style="display:flex; align-items:center; gap:32px;"><a href="#" onclick="navigate('home'); return false;" class="font-heading" style="font-size:20px; font-weight:700; text-decoration:none; color:#1a202c;"> <span style="color:#d97706;" id="store-name">UNIVERSAL INDIA</span> </a>
+      <div style="display:flex; gap:20px;" class="font-body" id="nav-links"><a href="#" onclick="navigate('home'); return false;" class="nav-link active" data-page="home" style="font-size:13px; color:#4b5563; text-decoration:none;">Home</a> <a href="#" onclick="navigate('categories'); return false;" class="nav-link" data-page="categories" style="font-size:13px; color:#4b5563; text-decoration:none;">Shop</a> <a href="#" onclick="navigate('about'); return false;" class="nav-link" data-page="about" style="font-size:13px; color:#4b5563; text-decoration:none;">About</a> <a href="#" onclick="navigate('contact'); return false;" class="nav-link" data-page="contact" style="font-size:13px; color:#4b5563; text-decoration:none;">Contact</a>
+      </div>
+     </div>
+     <div style="display:flex; align-items:center; gap:16px;">
+      <div style="position:relative; display:flex; align-items:center; background:#f3f4f6; border-radius:6px; padding:8px 12px; gap:8px;"><i data-lucide="search" style="width:16px; height:16px; color:#9ca3af;"></i> <input id="search-input" type="text" placeholder="Search products..." style="background:transparent; border:none; outline:none; color:#1a202c; font-size:13px; width:160px;">
+      </div><button onclick="navigate('cart'); return false;" style="position:relative; background:none; border:none; cursor:pointer; padding:8px;"> <i data-lucide="shopping-cart" style="width:20px; height:20px; color:#374151;"></i> <span id="cart-count" style="display:none; position:absolute; top:0; right:0; background:#d97706; color:white; font-size:10px; font-weight:700; width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center;" class="cart-badge">0</span> </button>
+     </div>
+    </div>
+   </nav><!-- Pages Container -->
+   <main id="pages-container" style="min-height:80%;"><!-- HOME PAGE -->
+    <div id="page-home" class="page-view"><!-- Hero -->
+     <section style="background:linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%); padding:80px 24px 60px; color:white; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:-150px; right:-150px; width:500px; height:500px; background:rgba(217,119,6,0.08); border-radius:50%; pointer-events:none; animation:float 6s ease-in-out infinite;"></div>
+      <div style="position:absolute; bottom:-100px; left:-100px; width:400px; height:400px; background:rgba(59,130,246,0.08); border-radius:50%; pointer-events:none; animation:float 8s ease-in-out infinite 1s;"></div>
+      <div style="max-width:1200px; margin:0 auto; display:flex; align-items:center; gap:48px; flex-wrap:wrap; position:relative; z-index:1;">
+       <div style="flex:1; min-width:280px;" class="slide-up">
+        <p style="font-size:13px; font-weight:600; letter-spacing:2px; color:#fbbf24; margin-bottom:12px; text-transform:uppercase;" class="font-heading">🚀 Made in India</p>
+        <h1 id="hero-slogan" class="font-heading" style="font-size:clamp(36px,5vw,56px); font-weight:800; line-height:1.1; margin-bottom:20px; background:linear-gradient(135deg, #ffffff, #e5e7eb); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Save Water &amp; Secure Your Home</h1>
+        <p id="hero-subtext" style="font-size:15px; color:#cbd5e0; line-height:1.6; margin-bottom:32px; max-width:440px;">Premium home electronics and safety devices manufactured with precision. Trusted by thousands across India.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;"><button onclick="navigate('categories')" style="background:linear-gradient(135deg, #d97706, #b45309); color:white; border:none; padding:14px 32px; border-radius:8px; font-weight:600; font-size:14px; cursor:pointer; transition:all 0.3s; box-shadow:0 4px 16px rgba(217,119,6,0.3);" class="font-heading" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 24px rgba(217,119,6,0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 16px rgba(217,119,6,0.3)'">Shop Now</button> <button onclick="navigate('about')" style="background:transparent; color:white; border:2px solid rgba(255,255,255,0.3); padding:12px 32px; border-radius:8px; font-weight:600; font-size:14px; cursor:pointer; transition:all 0.3s; backdrop-filter:blur(10px);" class="font-heading" onmouseover="this.style.borderColor='white'; this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.3)'; this.style.background='transparent'">Our Story</button>
+        </div>
+       </div>
+       <div style="flex:1; min-width:280px; display:flex; justify-content:center; align-items:center;" class="slide-up">
+        <div style="position:relative; width:320px; height:320px;">
+         <div style="position:absolute; inset:0; background:linear-gradient(135deg, rgba(217,119,6,0.2), rgba(59,130,246,0.2)); border-radius:50%; animation:glow-pulse; pointer-events:none;"></div>
+         <div style="position:absolute; inset:20px; background:linear-gradient(135deg, #1f2937, #111827); border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid rgba(217,119,6,0.2);">
+          <div style="font-size:120px; animation:float 4s ease-in-out infinite;">
+           💡
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Benefits -->
+     <section style="padding:60px 24px; background:linear-gradient(135deg, #fff 0%, #f9fafb 100%); border-bottom:1px solid #e5e7eb;">
+      <div style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:24px;">
+       <div class="fade-in fade-in-1" style="background:white; padding:28px; border-radius:12px; border:1px solid #e5e7eb; text-align:center; transition:all 0.3s; cursor:pointer;" onmouseover="this.style.borderColor='#d97706'; this.style.boxShadow='0 4px 12px rgba(217,119,6,0.1)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+        <div style="font-size:32px; margin-bottom:12px;">
+         ⚡
+        </div>
+        <p class="font-heading" style="font-weight:600; font-size:14px; color:#1a202c;">Energy Efficient</p>
+        <p style="font-size:12px; color:#6b7280; margin-top:6px;">Designed to save power</p>
+       </div>
+       <div class="fade-in fade-in-2" style="background:white; padding:28px; border-radius:12px; border:1px solid #e5e7eb; text-align:center; transition:all 0.3s; cursor:pointer;" onmouseover="this.style.borderColor='#d97706'; this.style.boxShadow='0 4px 12px rgba(217,119,6,0.1)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+        <div style="font-size:32px; margin-bottom:12px;">
+         🛡️
+        </div>
+        <p class="font-heading" style="font-weight:600; font-size:14px; color:#1a202c;">Durable Build</p>
+        <p style="font-size:12px; color:#6b7280; margin-top:6px;">Long-lasting quality</p>
+       </div>
+       <div class="fade-in fade-in-3" style="background:white; padding:28px; border-radius:12px; border:1px solid #e5e7eb; text-align:center; transition:all 0.3s; cursor:pointer;" onmouseover="this.style.borderColor='#d97706'; this.style.boxShadow='0 4px 12px rgba(217,119,6,0.1)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+        <div style="font-size:32px; margin-bottom:12px;">
+         🇮🇳
+        </div>
+        <p class="font-heading" style="font-weight:600; font-size:14px; color:#1a202c;">Made in India</p>
+        <p style="font-size:12px; color:#6b7280; margin-top:6px;">Manufactured locally</p>
+       </div>
+       <div class="fade-in fade-in-1" style="background:white; padding:28px; border-radius:12px; border:1px solid #e5e7eb; text-align:center; transition:all 0.3s; cursor:pointer;" onmouseover="this.style.borderColor='#d97706'; this.style.boxShadow='0 4px 12px rgba(217,119,6,0.1)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+        <div style="font-size:32px; margin-bottom:12px;">
+         ✅
+        </div>
+        <p class="font-heading" style="font-weight:600; font-size:14px; color:#1a202c;">Reliable Support</p>
+        <p style="font-size:12px; color:#6b7280; margin-top:6px;">24/7 customer care</p>
+       </div>
+      </div>
+     </section><!-- Featured Products -->
+     <section style="padding:60px 24px;">
+      <div style="max-width:1200px; margin:0 auto;">
+       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:36px; flex-wrap:wrap; gap:12px;">
+        <div>
+         <h2 id="featured-title" class="font-heading" style="font-size:28px; font-weight:800;">Best Sellers</h2>
+         <p id="featured-subtitle" style="color:#6b7280; font-size:13px; margin-top:4px;">Our most popular products</p>
+        </div><button onclick="navigate('categories')" style="background:transparent; border:1px solid #d1d5db; color:#374151; padding:10px 20px; border-radius:6px; font-size:13px; cursor:pointer; transition:all 0.3s;" onmouseover="this.style.borderColor='#d97706'; this.style.color='#d97706'" onmouseout="this.style.borderColor='#d1d5db'; this.style.color='#374151'">View All →</button>
+       </div>
+       <div id="featured-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:20px;"></div>
+      </div>
+     </section><!-- Categories Preview -->
+     <section style="padding:40px 24px 80px; background:#fff; border-top:1px solid #e5e7eb;">
+      <div style="max-width:1200px; margin:0 auto;">
+       <h2 id="categories-title" class="font-heading" style="font-size:28px; font-weight:800; margin-bottom:36px;">Shop by Category</h2>
+       <div id="categories-home-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:16px;"></div>
+      </div>
+     </section>
+    </div><!-- CATEGORIES PAGE -->
+    <div id="page-categories" class="page-view" style="display:none; background:#fff;">
+     <section style="padding:48px 24px 80px;">
+      <div style="max-width:1200px; margin:0 auto;">
+       <h1 class="font-heading" style="font-size:36px; font-weight:800; margin-bottom:8px;">All Products</h1>
+       <p style="color:#6b7280; margin-bottom:32px;">Browse our complete collection</p>
+       <div id="category-filters" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:32px;"></div>
+       <div id="all-products-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:20px;"></div>
+      </div>
+     </section>
+    </div><!-- PRODUCT DETAIL PAGE -->
+    <div id="page-product" class="page-view" style="display:none; background:#fff;">
+     <section style="padding:48px 24px 80px;">
+      <div style="max-width:1000px; margin:0 auto;"><button onclick="history.back(); return false;" id="back-btn" style="background:none; border:none; color:#6b7280; cursor:pointer; font-size:13px; margin-bottom:24px; display:flex; align-items:center; gap:6px;" onmouseover="this.style.color='#d97706'" onmouseout="this.style.color='#6b7280'"> <i data-lucide="arrow-left" style="width:16px; height:16px;"></i> Back </button>
+       <div id="product-detail-content" style="display:flex; gap:48px; flex-wrap:wrap;"></div>
+       <div id="reviews-section" style="margin-top:60px; border-top:1px solid #e5e7eb; padding-top:40px;"></div>
+      </div>
+     </section>
+    </div><!-- CART PAGE -->
+    <div id="page-cart" class="page-view" style="display:none; background:#fff;">
+     <section style="padding:48px 24px 80px;">
+      <div style="max-width:800px; margin:0 auto;">
+       <h1 class="font-heading" style="font-size:36px; font-weight:800; margin-bottom:8px;">Shopping Cart</h1>
+       <p id="cart-summary-text" style="color:#6b7280; margin-bottom:32px;">Your cart is empty</p>
+       <div id="cart-items-list"></div>
+       <div id="cart-totals" style="display:none; margin-top:32px; padding:24px; background:#f3f4f6; border-radius:8px; border:1px solid #e5e7eb;"></div>
+      </div>
+     </section>
+    </div><!-- ABOUT PAGE -->
+    <div id="page-about" class="page-view" style="display:none; background:#fff;">
+     <section style="padding:80px 24px;">
+      <div style="max-width:800px; margin:0 auto; text-align:center;">
+       <p style="font-size:13px; font-weight:600; letter-spacing:2px; color:#d97706; margin-bottom:16px;" class="font-heading">ABOUT US</p>
+       <h1 id="about-title" class="font-heading" style="font-size:clamp(32px,4vw,48px); font-weight:800; margin-bottom:24px;">Universal India Story</h1>
+       <p id="about-description" style="font-size:16px; color:#4b5563; line-height:1.8; margin-bottom:48px;">Universal India is a manufacturer of premium electronic home utility products. For over two decades, we've been committed to delivering high-quality, innovative solutions that make homes safer and more efficient. Every product is Made in India with precision engineering and rigorous quality control.</p>
+       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:24px; text-align:center; margin-top:48px;">
+        <div style="padding:32px 20px; background:#f9fafb; border-radius:8px; border:1px solid #e5e7eb;">
+         <div style="font-size:40px; margin-bottom:12px;">
+          🏭
+         </div>
+         <h3 class="font-heading" style="font-weight:700; font-size:16px; margin-bottom:8px;">Manufacturing</h3>
+         <p style="color:#6b7280; font-size:13px; line-height:1.6;">State-of-the-art facilities</p>
+        </div>
+        <div style="padding:32px 20px; background:#f9fafb; border-radius:8px; border:1px solid #e5e7eb;">
+         <div style="font-size:40px; margin-bottom:12px;">
+          🔬
+         </div>
+         <h3 class="font-heading" style="font-weight:700; font-size:16px; margin-bottom:8px;">Innovation</h3>
+         <p style="color:#6b7280; font-size:13px; line-height:1.6;">Cutting-edge technology</p>
+        </div>
+        <div style="padding:32px 20px; background:#f9fafb; border-radius:8px; border:1px solid #e5e7eb;">
+         <div style="font-size:40px; margin-bottom:12px;">
+          👥
+         </div>
+         <h3 class="font-heading" style="font-weight:700; font-size:16px; margin-bottom:8px;">Community</h3>
+         <p style="color:#6b7280; font-size:13px; line-height:1.6;">Trusted by thousands</p>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div><!-- CONTACT PAGE -->
+    <div id="page-contact" class="page-view" style="display:none; background:#fff;">
+     <section style="padding:80px 24px;">
+      <div style="max-width:600px; margin:0 auto;">
+       <h1 class="font-heading" style="font-size:36px; font-weight:800; margin-bottom:8px; text-align:center;">Get in Touch</h1>
+       <p style="color:#6b7280; margin-bottom:48px; text-align:center;">Have questions? We're here to help</p>
+       <div style="display:flex; flex-direction:column; gap:24px;">
+        <div style="padding:24px; background:#f9fafb; border-radius:8px; border:1px solid #e5e7eb;">
+         <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;"><i data-lucide="phone" style="width:20px; height:20px; color:#d97706;"></i>
+          <p class="font-heading" style="font-weight:600;">Phone</p>
+         </div>
+         <p id="contact-phone" style="color:#4b5563; font-size:14px;">+91 XXXXXXXXXX</p>
+        </div>
+        <div style="padding:24px; background:#f9fafb; border-radius:8px; border:1px solid #e5e7eb;">
+         <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;"><i data-lucide="mail" style="width:20px; height:20px; color:#d97706;"></i>
+          <p class="font-heading" style="font-weight:600;">Email</p>
+         </div>
+         <p id="contact-email" style="color:#4b5563; font-size:14px;">info@universalindia.com</p>
+        </div>
+        <div style="padding:24px; background:#f9fafb; border-radius:8px; border:1px solid #e5e7eb;">
+         <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;"><i data-lucide="map-pin" style="width:20px; height:20px; color:#d97706;"></i>
+          <p class="font-heading" style="font-weight:600;">Address</p>
+         </div>
+         <p id="contact-address" style="color:#4b5563; font-size:14px;">Company address</p>
+        </div>
+       </div>
+       <div style="margin-top:48px; padding:24px; background:#fffbeb; border-radius:8px; border:1px solid #fcd34d;">
+        <p class="font-heading" style="font-weight:600; color:#92400e; margin-bottom:8px;">Business Hours</p>
+        <p style="color:#92400e; font-size:13px;">Monday - Friday: 9 AM - 6 PM IST<br>
+          Saturday: 10 AM - 4 PM IST<br>
+          Sunday: Closed</p>
+       </div>
+      </div>
+     </section>
+    </div>
+   </main><!-- Footer -->
+   <footer style="border-top:1px solid #e5e7eb; padding:40px 24px; background:#fff;">
+    <div style="max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px;">
+     <div>
+      <p class="font-heading" style="font-weight:800; font-size:18px; margin-bottom:8px;"><span style="color:#d97706;">UNIVERSAL</span> INDIA</p>
+      <p id="footer-text" style="color:#6b7280; font-size:12px;">© 2025 All rights reserved. Made in India with ❤️</p>
+     </div>
+     <div style="display:flex; gap:24px;"><a href="#" onclick="navigate('home'); return false;" style="color:#6b7280; font-size:12px; text-decoration:none;">Home</a> <a href="#" onclick="navigate('categories'); return false;" style="color:#6b7280; font-size:12px; text-decoration:none;">Shop</a> <a href="#" onclick="navigate('about'); return false;" style="color:#6b7280; font-size:12px; text-decoration:none;">About</a> <a href="#" onclick="navigate('contact'); return false;" style="color:#6b7280; font-size:12px; text-decoration:none;">Contact</a>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+// ============ UNIVERSAL INDIA PRODUCT CATALOG ============
+const PRODUCTS = [
+  // Water Alarm Systems
+  { id: 'p1', name: 'Water Alarm AC', model: 'UWA-19AC', emoji: '💧', price: 899, category: 'Water Alarm Systems', rating: 4.8, reviews: 234, badge: 'Bestseller', features: ['AC Powered', 'LED Alert', 'Audible Alarm'], desc: 'Automatic water overflow detection system with AC power. Prevents water wastage and damage with instant notification.' },
+  { id: 'p2', name: 'Water Alarm DC', model: 'UWA-19DC', emoji: '💧', price: 799, category: 'Water Alarm Systems', rating: 4.7, reviews: 156, badge: null, features: ['DC Battery', 'Compact', 'Portable'], desc: 'Battery-powered water overflow alarm. Perfect for areas with irregular power supply.' },
+  { id: 'p3', name: 'Overflow Water Alarm', model: 'UWA-OVER', emoji: '⚠️', price: 599, category: 'Water Alarm Systems', rating: 4.6, reviews: 89, badge: 'Sale', features: ['Sensor Ready', 'Easy Install', 'Budget Friendly'], desc: 'Simple yet effective overflow detection for tanks and containers.' },
+  
+  // Door Bells
+  { id: 'p4', name: 'Musical Door Bell', model: 'UDB-MUS', emoji: '🔔', price: 449, category: 'Door Bells', rating: 4.9, reviews: 412, badge: 'New', features: ['16 Tones', 'Wireless', 'Adjustable Volume'], desc: 'Elegant musical doorbell with multiple melodious tones.' },
+  { id: 'p5', name: 'Mantra Door Bell', model: 'UDB-MAN', emoji: '🙏', price: 649, category: 'Door Bells', rating: 4.8, reviews: 187, badge: null, features: ['Sacred Mantras', 'Deep Sound', 'AC Powered'], desc: 'Traditional doorbell playing sacred mantras. Adds spiritual touch to your entrance.' },
+  { id: 'p6', name: 'Wireless Door Bell', model: 'UDB-WL1', emoji: '📡', price: 1199, category: 'Door Bells', rating: 4.9, reviews: 328, badge: 'Bestseller', features: ['100m Range', 'Battery Backup', 'Weather Proof'], desc: 'Advanced wireless doorbell system with extended range and weather resistance.' },
+  
+  // Extension Boards
+  { id: 'p7', name: 'Extension Board 4-Way', emoji: '🔌', price: 299, category: 'Extension Boards & Power Strips', rating: 4.7, reviews: 267, badge: null, features: ['4 Sockets', 'Surge Protection', 'Heavy Duty'], desc: 'Durable extension board with multiple outlets and surge protection.' },
+  { id: 'p8', name: 'Extension Board 6-Way', emoji: '🔌', price: 399, category: 'Extension Boards & Power Strips', rating: 4.8, reviews: 445, badge: 'Bestseller', features: ['6 Sockets', 'Master Switch', 'Overload Protection'], desc: 'Premium 6-socket extension board made with fire-resistant material.' },
+  
+  // Lighting Products
+  { id: 'p9', name: 'LED Table Lamp', model: 'ULT-LED', emoji: '💡', price: 549, category: 'Lamps & Lighting', rating: 4.6, reviews: 98, badge: null, features: ['3 Brightness', 'USB Charging', 'Study Mode'], desc: 'Energy-efficient LED table lamp with adjustable brightness levels.' },
+  { id: 'p10', name: 'Illusion Lamp', model: 'ULT-ILL', emoji: '✨', price: 799, category: 'Lamps & Lighting', rating: 4.9, reviews: 156, badge: 'New', features: ['3D Effect', 'Touch Control', 'Memory Function'], desc: 'Modern 3D illusion lamp with incredible visual effects.' },
+  { id: 'p11', name: 'Solar Lantern', model: 'ULT-SOL', emoji: '🌞', price: 1299, category: 'Lamps & Lighting', rating: 4.8, reviews: 223, badge: 'Bestseller', features: ['Solar Powered', 'Eco-friendly', 'Long Battery Life'], desc: 'Eco-friendly solar-powered lantern. Perfect for outdoor and emergency use.' },
+  
+  // Devotional Audio Products
+  { id: 'p12', name: 'Mantra Box', model: 'UAM-MAN', emoji: '🎙️', price: 1899, category: 'Devotional Audio Products', rating: 4.9, reviews: 312, badge: 'Bestseller', features: ['100+ Mantras', 'Timer', 'HQ Sound'], desc: 'Continuous mantra player with over 100 sacred chants and prayers.' },
+  { id: 'p13', name: 'Hanuman Chalisa Player', model: 'UAM-HC', emoji: '🙏', price: 1599, category: 'Devotional Audio Products', rating: 4.8, reviews: 189, badge: null, features: ['Auto Repeat', 'Volume Control', 'Sleep Timer'], desc: 'Dedicated player for Hanuman Chalisa with high-quality audio output.' },
+  { id: 'p14', name: 'Continuous Mantra Player', model: 'UAM-CONT', emoji: '🎵', price: 2199, category: 'Devotional Audio Products', rating: 4.9, reviews: 267, badge: 'New', features: ['Loop Function', 'SD Card', 'Remote Control'], desc: 'Advanced mantra player with continuous loop and remote control.' },
+  
+  // Electronics & Utilities
+  { id: 'p15', name: 'FM USB Audio Player', model: 'UAE-FM', emoji: '📻', price: 599, category: 'Electronics & Utilities', rating: 4.7, reviews: 134, badge: null, features: ['FM Radio', 'USB/SD', 'Portable'], desc: 'Compact FM radio with USB and SD card support for your music.' },
+  { id: 'p16', name: 'USB Charger Dual Port', model: 'UAE-USB2', emoji: '🔋', price: 299, category: 'Electronics & Utilities', rating: 4.8, reviews: 512, badge: 'Bestseller', features: ['2 USB Ports', '2.4A Output', 'Fast Charging'], desc: 'Dual USB charger perfect for charging two devices simultaneously.' },
+  { id: 'p17', name: 'Mini Inverter 500W', model: 'UAE-INV500', emoji: '⚡', price: 3499, category: 'Electronics & Utilities', rating: 4.9, reviews: 278, badge: null, features: ['500W Output', 'Silent', 'Auto Shutoff'], desc: 'Compact 500W inverter for emergency power backup.' },
+  { id: 'p18', name: 'Mobile Charging Stand', model: 'UAE-STAND', emoji: '📱', price: 199, category: 'Electronics & Utilities', rating: 4.6, reviews: 89, badge: 'Sale', features: ['Adjustable', 'Aluminum', 'Universal'], desc: 'Premium aluminum charging stand for all mobile phones.' },
+];
+
+const CATEGORIES = [
+  { name: 'All', icon: '⭐' },
+  { name: 'Water Alarm Systems', icon: '💧' },
+  { name: 'Door Bells', icon: '🔔' },
+  { name: 'Extension Boards & Power Strips', icon: '🔌' },
+  { name: 'Lamps & Lighting', icon: '💡' },
+  { name: 'Devotional Audio Products', icon: '🙏' },
+  { name: 'Electronics & Utilities', icon: '⚙️' },
+];
+
+const SAMPLE_REVIEWS = [
+  { author: 'Rajesh K.', rating: 5, text: 'Excellent product! Quality is outstanding and delivery was fast. Highly recommended!' },
+  { author: 'Priya S.', rating: 5, text: 'Best purchase from Universal India. Works perfectly and great after-sales support.' },
+  { author: 'Amit P.', rating: 4, text: 'Good quality product. Would definitely buy again. Made in India, proud to support local!' },
+];
+
+// ============ STATE ============
+let cartData = [];
+let currentPage = 'home';
+let currentCategory = 'All';
+let currentProductId = null;
+
+// ============ DEFAULT CONFIG ============
+const defaultConfig = {
+  store_name: 'UNIVERSAL INDIA',
+  hero_headline: 'Save Water & Secure Your Home',
+  hero_subheading: 'Premium home electronics and safety devices manufactured with precision. Trusted by thousands across India.',
+  featured_title: 'Best Sellers',
+  featured_subtitle: 'Our most popular products',
+  categories_title: 'Shop by Category',
+  about_title: 'Universal India Story',
+  about_description: 'Universal India is a manufacturer of premium electronic home utility products. For over two decades, we\'ve been committed to delivering high-quality, innovative solutions that make homes safer and more efficient. Every product is Made in India with precision engineering and rigorous quality control.',
+  contact_phone: '+91 1234-567-890',
+  contact_email: 'support@universalindia.com',
+  contact_address: 'Universal India Manufacturing, New Delhi, India',
+  footer_text: '© 2025 All rights reserved. Made in India with ❤️',
+  background_color: '#f8f9fa',
+  surface_color: '#ffffff',
+  text_color: '#1a202c',
+  primary_action_color: '#d97706',
+  secondary_action_color: '#6b7280',
+  font_family: 'Poppins',
+  font_size: 16
+};
+
+// ============ NAVIGATION ============
+function navigate(page, productId) {
+  currentPage = page;
+  if (productId) currentProductId = productId;
+  document.querySelectorAll('.page-view').forEach(p => p.style.display = 'none');
+  const target = document.getElementById('page-' + page);
+  if (target) target.style.display = 'block';
+  document.querySelectorAll('#nav-links .nav-link').forEach(l => {
+    l.classList.toggle('active', l.dataset.page === page);
+  });
+  document.getElementById('app-root').scrollTop = 0;
+
+  if (page === 'home') renderHome();
+  if (page === 'categories') renderCategories();
+  if (page === 'product') renderProductDetail(currentProductId);
+  if (page === 'cart') renderCart();
+}
+
+// ============ RENDER FUNCTIONS ============
+function renderStars(rating, size = 14) {
+  let html = '';
+  for (let i = 1; i <= 5; i++) {
+    html += `<span class="${i <= Math.round(rating) ? 'star-filled' : 'star-empty'}" style="font-size:${size}px;">★</span>`;
+  }
+  return html;
+}
+
+function getCartQty(productId) {
+  const item = cartData.find(c => c.product_id === productId);
+  return item ? item.quantity : 0;
+}
+
+function getTotalCartItems() {
+  return cartData.reduce((sum, c) => sum + (c.quantity || 0), 0);
+}
+
+function updateCartBadge() {
+  const count = getTotalCartItems();
+  const badge = document.getElementById('cart-count');
+  if (count > 0) {
+    badge.style.display = 'flex';
+    badge.textContent = count;
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+function getProductImage(product) {
+  const imageMap = {
+    'p1': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><rect x="30" y="25" width="40" height="50" rx="4" fill="#0ea5e9" stroke="#0284c7" stroke-width="2"/><circle cx="50" cy="45" r="8" fill="none" stroke="#06b6d4" stroke-width="1.5"/><path d="M50 38v14M44 45h12" stroke="#06b6d4" stroke-width="1.5"/><path d="M35 70h30" stroke="#64748b" stroke-width="2"/></svg>',
+    'p2': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><rect x="28" y="20" width="44" height="55" rx="3" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/><circle cx="50" cy="42" r="9" fill="none" stroke="#60a5fa" stroke-width="1.5"/><text x="50" y="48" text-anchor="middle" font-size="10" fill="#60a5fa" font-weight="bold">DC</text><path d="M38 75h24" stroke="#64748b" stroke-width="2"/></svg>',
+    'p3': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="28" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/><path d="M50 35v30M35 50h30" stroke="#92400e" stroke-width="3" stroke-linecap="round"/><text x="50" y="82" text-anchor="middle" font-size="8" fill="#64748b" font-weight="bold">ALERT</text></svg>',
+    'p4': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><path d="M50 20c8 0 15 7 15 15v25c0 8-7 15-15 15s-15-7-15-15V35c0-8 7-15 15-15" fill="#d97706" stroke="#b45309" stroke-width="2"/><circle cx="50" cy="50" r="8" fill="none" stroke="#fbbf24" stroke-width="1.5"/><path d="M50 75 L45 85 L55 85 Z" fill="#d97706"/></svg>',
+    'p5': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><path d="M50 15c12 0 22 10 22 22v20c0 12-10 22-22 22s-22-10-22-22V37c0-12 10-22 22-22" fill="#f97316" stroke="#ea580c" stroke-width="2"/><path d="M50 50 L50 70 M40 60 L60 60" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/><text x="50" y="88" text-anchor="middle" font-size="7" fill="#64748b" font-weight="bold">MANTRA</text></svg>',
+    'p6': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><rect x="25" y="20" width="50" height="60" rx="5" fill="#06b6d4" stroke="#0891b2" stroke-width="2"/><circle cx="50" cy="45" r="10" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M50 40v10M45 45h10" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round"/><rect x="35" y="75" width="30" height="4" rx="2" fill="#64748b"/></svg>',
+    'p7': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><rect x="20" y="30" width="60" height="40" rx="3" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/><circle cx="33" cy="45" r="5" fill="#94a3b8"/><circle cx="50" cy="45" r="5" fill="#94a3b8"/><circle cx="67" cy="45" r="5" fill="#94a3b8"/><rect x="33" y="73" width="4" height="8" fill="#64748b"/><rect x="50" y="73" width="4" height="8" fill="#64748b"/><rect x="67" y="73" width="4" height="8" fill="#64748b"/></svg>',
+    'p8': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><rect x="18" y="28" width="64" height="42" rx="4" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/><circle cx="30" cy="40" r="5" fill="#fed7aa"/><circle cx="45" cy="40" r="5" fill="#fed7aa"/><circle cx="60" cy="40" r="5" fill="#fed7aa"/><circle cx="75" cy="40" r="5" fill="#fed7aa"/><circle cx="30" cy="55" r="5" fill="#fed7aa"/><circle cx="45" cy="55" r="5" fill="#fed7aa"/><rect x="45" y="73" width="10" height="6" rx="1" fill="#d97706"/></svg>',
+    'p9': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><rect x="35" y="20" width="30" height="45" rx="3" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/><circle cx="50" cy="40" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M50 35v10M45 40h10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><rect x="42" y="70" width="16" height="3" rx="1" fill="#f59e0b"/></svg>',
+    'p10': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="25" fill="none" stroke="#a78bfa" stroke-width="2"/><circle cx="50" cy="50" r="18" fill="none" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="3,3"/><circle cx="50" cy="50" r="12" fill="#e9d5ff" stroke="#d8b4fe" stroke-width="1"/><circle cx="50" cy="50" r="6" fill="#ddd6fe"/><path d="M50 30 L55 45 L70 40 L60 55 L75 65 L55 60 L50 75 L45 60 L25 65" fill="#f3e8ff" stroke="#c4b5fd" stroke-width="0.5"/></svg>',
+    'p11': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><path d="M50 15c-8 0-15 7-15 15v35c0 8 7 15 15 15s15-7 15-15V30c0-8-7-15-15-15" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/><circle cx="50" cy="45" r="12" fill="none" stroke="#fff" stroke-width="2"/><path d="M35 75h30" stroke="#92400e" stroke-width="2" stroke-linecap="round"/><text x="50" y="88" text-anchor="middle" font-size="7" fill="#64748b" font-weight="bold">SOLAR</text></svg>',
+    'p12': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><rect x="28" y="20" width="44" height="50" rx="4" fill="#8b5cf6" stroke="#7c3aed" stroke-width="2"/><circle cx="50" cy="35" r="7" fill="none" stroke="#c4b5fd" stroke-width="1.5"/><text x="50" y="40" text-anchor="middle" font-size="5" fill="#c4b5fd" font-weight="bold">ॐ</text><path d="M45 50 Q50 58 55 50" stroke="#c4b5fd" stroke-width="2" fill="none"/><rect x="40" y="73" width="20" height="4" rx="2" fill="#7c3aed"/></svg>',
+    'p13': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><path d="M50 18 Q65 28 65 45 Q65 62 50 72 Q35 62 35 45 Q35 28 50 18" fill="#ec4899" stroke="#be185d" stroke-width="2"/><path d="M50 35 Q58 40 58 48 Q58 56 50 60 Q42 56 42 48 Q42 40 50 35" fill="#fce7f3"/></svg>',
+    'p14': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><rect x="30" y="22" width="40" height="56" rx="4" fill="#06b6d4" stroke="#0891b2" stroke-width="2"/><circle cx="50" cy="40" r="8" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M50 38v4M48 40h4" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round"/><path d="M50 50 L50 65" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/><rect x="42" y="73" width="16" height="3" rx="1" fill="#0891b2"/></svg>',
+    'p15': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="28" fill="#f3f4f6" stroke="#d1d5db" stroke-width="2"/><path d="M38 45 Q40 42 42 45 Q44 48 46 45 Q48 42 50 45 Q52 48 54 45 Q56 42 58 45 Q60 48 62 45" stroke="#6b7280" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="35" y1="60" x2="65" y2="60" stroke="#9ca3af" stroke-width="2"/></svg>',
+    'p16': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><rect x="22" y="28" width="56" height="44" rx="4" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/><circle cx="40" cy="45" r="6" fill="#fed7aa"/><circle cx="60" cy="45" r="6" fill="#fed7aa"/><path d="M40 60 L40 68 M60 60 L60 68" stroke="#fed7aa" stroke-width="2" stroke-linecap="round"/><text x="50" y="38" text-anchor="middle" font-size="8" fill="#b45309" font-weight="bold">2×USB</text></svg>',
+    'p17': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><path d="M50 20 L65 35 L65 75 Q65 80 60 80 L40 80 Q35 80 35 75 L35 35 Z" fill="#10b981" stroke="#059669" stroke-width="2"/><path d="M45 50 L55 50 M50 45 L50 55" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="70" r="4" fill="#fbbf24"/></svg>',
+    'p18': '<svg viewBox="0 0 100 100" style="width:100%; height:100%;"><rect width="100" height="100" fill="none"/><rect x="35" y="25" width="30" height="50" rx="3" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2"/><rect x="38" y="28" width="24" height="40" rx="2" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/><circle cx="50" cy="38" r="3" fill="#9ca3af"/><path d="M50 70 L50 80" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/></svg>'
+  };
+  return imageMap[product.id] || product.emoji;
+}
+
+function createProductCard(product, index) {
+  const accentColor = window.elementSdk?.config?.primary_action_color || defaultConfig.primary_action_color;
+  const card = document.createElement('div');
+  card.className = 'product-card fade-in';
+  card.style.cssText = `animation-delay:${index * 0.08}s; background:#fff; border-radius:12px; overflow:hidden; cursor:pointer; border:1px solid #e5e7eb; transition:border-color 0.3s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s; display:flex; flex-direction:column;`;
+  card.onmouseover = () => { card.style.borderColor = accentColor; card.style.boxShadow = '0 12px 32px rgba(0,0,0,0.12)'; card.style.transform = 'translateY(-8px) scale(1.02)'; };
+  card.onmouseout = () => { card.style.borderColor = '#e5e7eb'; card.style.boxShadow = 'none'; card.style.transform = 'translateY(0) scale(1)'; };
+  card.onclick = () => navigate('product', product.id);
+
+  const badgeClass = product.badge ? `badge-${product.badge.toLowerCase().replace(' ', '-')}` : '';
+  const badgeHTML = product.badge ? `<span style="position:absolute; top:12px; left:12px; background:#ef4444; color:white; padding:4px 10px; border-radius:4px; font-size:11px; font-weight:700;" class="font-heading ${badgeClass}">${product.badge}</span>` : '';
+
+  card.innerHTML = `
+    <div style="position:relative; height:180px; background:linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%); display:flex; align-items:center; justify-content:center; overflow:hidden;">
+      ${badgeHTML}
+      <div class="product-img" style="width:80px; height:80px; transition:transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);">${getProductImage(product)}</div>
+    </div>
+    <div style="padding:16px; flex:1; display:flex; flex-direction:column;">
+      <p style="font-size:11px; color:#d97706; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; font-weight:600;">${product.category.split('&')[0].trim()}</p>
+      <h3 class="font-heading" style="font-weight:700; font-size:15px; margin-bottom:4px; flex:1;">${product.name}</h3>
+      <p style="font-size:12px; color:#9ca3af; margin-bottom:8px;">${product.model}</p>
+      <div style="display:flex; align-items:center; gap:4px; margin-bottom:8px;">
+        ${renderStars(product.rating)}
+        <span style="font-size:11px; color:#6b7280; margin-left:4px;">(${product.reviews})</span>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; padding-top:8px; border-top:1px solid #f3f4f6;">
+        <div><span style="font-weight:700; font-size:18px; color:${accentColor};" class="font-heading">₹${product.price}</span></div>
+        <button onclick="event.stopPropagation(); addToCart('${product.id}')" style="background:${accentColor}; border:none; width:36px; height:36px; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; color:white; box-shadow:0 2px 8px rgba(217,119,6,0.2);" onmouseover="this.style.opacity='0.85'; this.style.transform='scale(1.1)'" onmouseout="this.style.opacity='1'; this.style.transform='scale(1)'">
+          <i data-lucide="plus" style="width:18px; height:18px;"></i>
+        </button>
+      </div>
+    </div>`;
+  return card;
+}
+
+function renderHome() {
+  const featuredGrid = document.getElementById('featured-grid');
+  featuredGrid.innerHTML = '';
+  PRODUCTS.slice(0, 8).forEach((p, i) => featuredGrid.appendChild(createProductCard(p, i)));
+
+  const catGrid = document.getElementById('categories-home-grid');
+  const accentColor = window.elementSdk?.config?.primary_action_color || defaultConfig.primary_action_color;
+  catGrid.innerHTML = '';
+  CATEGORIES.filter(c => c.name !== 'All').forEach((cat, i) => {
+    const div = document.createElement('div');
+    div.className = 'fade-in';
+    div.style.cssText = `animation-delay:${i * 0.08}s; background:#f9fafb; border-radius:8px; padding:24px 16px; text-align:center; cursor:pointer; border:1px solid #e5e7eb; transition:all 0.3s;`;
+    div.onmouseover = () => { div.style.borderColor = accentColor; div.style.background = '#fff'; div.style.transform = 'translateY(-2px)'; };
+    div.onmouseout = () => { div.style.borderColor = '#e5e7eb'; div.style.background = '#f9fafb'; div.style.transform = 'translateY(0)'; };
+    div.onclick = () => { currentCategory = cat.name; navigate('categories'); };
+    div.innerHTML = `<div style="font-size:32px; margin-bottom:8px;">${cat.icon}</div><p class="font-heading" style="font-weight:600; font-size:13px;">${cat.name}</p><p style="color:#6b7280; font-size:11px; margin-top:4px;">${PRODUCTS.filter(p => p.category === cat.name).length} items</p>`;
+    catGrid.appendChild(div);
+  });
+
+  lucide.createIcons();
+}
+
+function renderCategories() {
+  const filtersDiv = document.getElementById('category-filters');
+  const accentColor = window.elementSdk?.config?.primary_action_color || defaultConfig.primary_action_color;
+  filtersDiv.innerHTML = '';
+  CATEGORIES.forEach((cat, i) => {
+    const btn = document.createElement('button');
+    const isActive = currentCategory === cat.name;
+    btn.style.cssText = `background:${isActive ? accentColor : '#f3f4f6'}; color:${isActive ? 'white' : '#374151'}; border:none; padding:10px 20px; border-radius:8px; font-size:13px; font-weight:${isActive ? '700' : '500'}; cursor:pointer; transition:all 0.3s; box-shadow:${isActive ? '0 4px 12px rgba(217,119,6,0.2)' : 'none'}; transform:scale(1);`;
+    btn.className = 'font-heading';
+    btn.textContent = `${cat.icon} ${cat.name}`;
+    btn.onmouseover = () => { if (!isActive) { btn.style.background = '#e5e7eb'; btn.style.transform = 'scale(1.05)'; } };
+    btn.onmouseout = () => { if (!isActive) { btn.style.background = '#f3f4f6'; btn.style.transform = 'scale(1)'; } };
+    btn.onclick = () => { currentCategory = cat.name; renderCategories(); };
+    filtersDiv.appendChild(btn);
+  });
+
+  const grid = document.getElementById('all-products-grid');
+  grid.innerHTML = '';
+  const filtered = currentCategory === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.category === currentCategory);
+  filtered.forEach((p, i) => grid.appendChild(createProductCard(p, i)));
+  lucide.createIcons();
+}
+
+function renderProductDetail(productId) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+  const accentColor = window.elementSdk?.config?.primary_action_color || defaultConfig.primary_action_color;
+  const qty = getCartQty(product.id);
+
+  const content = document.getElementById('product-detail-content');
+  content.innerHTML = `
+    <div class="slide-up" style="flex:1; min-width:280px; height:400px; background:#f9fafb; border-radius:8px; display:flex; align-items:center; justify-content:center; border:1px solid #e5e7eb; position:relative;">
+      ${product.badge ? `<span style="position:absolute; top:16px; left:16px; background:${accentColor}; color:white; padding:6px 12px; border-radius:4px; font-size:12px; font-weight:700;" class="font-heading">${product.badge}</span>` : ''}
+      <div style="font-size:120px;">${product.emoji}</div>
+    </div>
+    <div class="slide-up" style="flex:1; min-width:280px;">
+      <p style="font-size:12px; color:${accentColor}; text-transform:uppercase; letter-spacing:2px; font-weight:700; margin-bottom:8px;" class="font-heading">${product.category}</p>
+      <h1 class="font-heading" style="font-size:32px; font-weight:800; margin-bottom:4px;">${product.name}</h1>
+      <p style="font-size:14px; color:#6b7280; margin-bottom:16px;">Model: <span style="font-weight:600; color:#1a202c;">${product.model}</span></p>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+        ${renderStars(product.rating, 18)}
+        <span style="color:#6b7280; font-size:13px;">${product.rating} (${product.reviews} reviews)</span>
+      </div>
+      <div style="margin-bottom:24px;">
+        <span style="font-size:32px; font-weight:800; color:${accentColor};" class="font-heading">₹${product.price}</span>
+      </div>
+      <p style="color:#4b5563; line-height:1.7; margin-bottom:24px; font-size:15px;">${product.desc}</p>
+      <div style="margin-bottom:24px;">
+        <h3 class="font-heading" style="font-weight:600; font-size:14px; margin-bottom:8px;">Key Features:</h3>
+        <ul style="list-style:none; padding:0; margin:0;">
+          ${product.features.map(f => `<li style="padding:6px 0; color:#4b5563; font-size:13px;">✓ ${f}</li>`).join('')}
+        </ul>
+      </div>
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        ${qty > 0 ? `
+          <div style="display:flex; align-items:center; gap:0; border:1px solid #d1d5db; border-radius:6px; overflow:hidden;">
+            <button onclick="updateCartQty('${product.id}', -1)" style="background:transparent; border:none; color:#374151; width:40px; height:44px; cursor:pointer; font-size:18px; transition:background 0.2s;" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='transparent'">−</button>
+            <span style="width:40px; text-align:center; font-weight:700; font-size:16px;">${qty}</span>
+            <button onclick="updateCartQty('${product.id}', 1)" style="background:transparent; border:none; color:#374151; width:40px; height:44px; cursor:pointer; font-size:18px; transition:background 0.2s;" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='transparent'">+</button>
+          </div>
+        ` : ''}
+        <button onclick="addToCart('${product.id}')" style="background:${accentColor}; color:white; border:none; padding:14px 36px; border-radius:6px; font-weight:700; font-size:15px; cursor:pointer; display:flex; align-items:center; gap:8px; transition:opacity 0.2s;" class="font-heading" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+          <i data-lucide="shopping-cart" style="width:18px; height:18px;"></i> ${qty > 0 ? 'Add More' : 'Add to Cart'}
+        </button>
+      </div>
+      <div style="margin-top:28px; display:flex; gap:24px; flex-wrap:wrap; font-size:13px;">
+        <div style="display:flex; align-items:center; gap:8px; color:#6b7280;"><i data-lucide="truck" style="width:16px; height:16px; color:${accentColor};"></i> Free Shipping</div>
+        <div style="display:flex; align-items:center; gap:8px; color:#6b7280;"><i data-lucide="shield-check" style="width:16px; height:16px; color:${accentColor};"></i> 1-Year Warranty</div>
+        <div style="display:flex; align-items:center; gap:8px; color:#6b7280;"><i data-lucide="rotate-ccw" style="width:16px; height:16px; color:${accentColor};"></i> 30-Day Returns</div>
+      </div>
+    </div>`;
+
+  const reviewsDiv = document.getElementById('reviews-section');
+  reviewsDiv.innerHTML = `
+    <h2 class="font-heading" style="font-size:24px; font-weight:800; margin-bottom:24px;">Customer Reviews</h2>
+    ${SAMPLE_REVIEWS.map(r => `
+      <div style="padding:20px; background:#f9fafb; border-radius:8px; margin-bottom:12px; border:1px solid #e5e7eb;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="width:36px; height:36px; background:${accentColor}22; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; color:${accentColor}; font-size:14px;">${r.author[0]}</div>
+            <span style="font-weight:600; font-size:14px;">${r.author}</span>
+          </div>
+        </div>
+        <div style="margin-bottom:8px;">${renderStars(r.rating)}</div>
+        <p style="color:#4b5563; font-size:14px; line-height:1.5;">${r.text}</p>
+      </div>
+    `).join('')}`;
+
+  lucide.createIcons();
+}
+
+function renderCart() {
+  const listDiv = document.getElementById('cart-items-list');
+  const totalsDiv = document.getElementById('cart-totals');
+  const summaryText = document.getElementById('cart-summary-text');
+  const accentColor = window.elementSdk?.config?.primary_action_color || defaultConfig.primary_action_color;
+
+  if (cartData.length === 0) {
+    summaryText.textContent = 'Your cart is empty';
+    listDiv.innerHTML = `<div style="text-align:center; padding:60px 20px; color:#6b7280;"><div style="font-size:64px; margin-bottom:16px;">🛒</div><p style="font-size:16px; margin-bottom:20px;">Nothing here yet!</p><button onclick="navigate('categories')" style="background:${accentColor}; color:white; border:none; padding:12px 28px; border-radius:6px; font-weight:700; cursor:pointer;" class="font-heading">Start Shopping</button></div>`;
+    totalsDiv.style.display = 'none';
+    return;
+  }
+
+  summaryText.textContent = `${getTotalCartItems()} item${getTotalCartItems() > 1 ? 's' : ''} in your cart`;
+  let html = '';
+  let subtotal = 0;
+  cartData.forEach(cartItem => {
+    const product = PRODUCTS.find(p => p.id === cartItem.product_id);
+    if (!product) return;
+    const lineTotal = product.price * cartItem.quantity;
+    subtotal += lineTotal;
+    html += `
+      <div style="display:flex; align-items:center; gap:16px; padding:16px; background:#f9fafb; border-radius:8px; margin-bottom:8px; border:1px solid #e5e7eb;" data-cart-item="${cartItem.product_id}">
+        <div style="width:72px; height:72px; background:#f3f4f6; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:36px; flex-shrink:0; cursor:pointer;" onclick="navigate('product','${product.id}')">${product.emoji}</div>
+        <div style="flex:1; min-width:0;">
+          <h3 class="font-heading" style="font-weight:700; font-size:14px; cursor:pointer; margin-bottom:4px;" onclick="navigate('product','${product.id}')">${product.name}</h3>
+          <p style="color:#6b7280; font-size:12px;">${product.model}</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:0; border:1px solid #d1d5db; border-radius:6px; overflow:hidden;">
+          <button onclick="updateCartQty('${product.id}', -1)" style="background:transparent; border:none; color:#374151; width:32px; height:32px; cursor:pointer; font-size:16px;">−</button>
+          <span style="width:28px; text-align:center; font-size:13px; font-weight:600;">${cartItem.quantity}</span>
+          <button onclick="updateCartQty('${product.id}', 1)" style="background:transparent; border:none; color:#374151; width:32px; height:32px; cursor:pointer; font-size:16px;">+</button>
+        </div>
+        <span style="font-weight:700; font-size:15px; min-width:80px; text-align:right; color:${accentColor};">₹${lineTotal}</span>
+        <button onclick="removeFromCart('${product.id}')" style="background:none; border:none; cursor:pointer; color:#9ca3af; padding:4px; transition:color 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='#9ca3af'">
+          <i data-lucide="trash-2" style="width:16px; height:16px;"></i>
+        </button>
+      </div>`;
+  });
+  listDiv.innerHTML = html;
+
+  totalsDiv.style.display = 'block';
+  const shipping = subtotal > 2500 ? 0 : 99;
+  totalsDiv.innerHTML = `
+    <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:14px; color:#6b7280;"><span>Subtotal</span><span>₹${subtotal}</span></div>
+    <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:14px; color:#6b7280;"><span>Shipping</span><span>${shipping === 0 ? '<span style="color:#10b981;">Free</span>' : '₹' + shipping}</span></div>
+    <div style="border-top:1px solid #e5e7eb; padding-top:12px; display:flex; justify-content:space-between; align-items:center;">
+      <span class="font-heading" style="font-weight:700; font-size:16px;">Total</span>
+      <span class="font-heading" style="font-weight:800; font-size:22px; color:${accentColor};">₹${subtotal + shipping}</span>
+    </div>
+    <button style="width:100%; margin-top:20px; background:${accentColor}; color:white; border:none; padding:16px; border-radius:6px; font-weight:700; font-size:15px; cursor:pointer; transition:opacity 0.2s;" class="font-heading" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'" onclick="showToast('Proceeding to checkout! 🎉')">
+      Proceed to Checkout — ₹${subtotal + shipping}
+    </button>
+    <p style="text-align:center; color:#6b7280; font-size:12px; margin-top:10px;">🔒 Secure payment | Free shipping on orders above ₹2500</p>`;
+
+  lucide.createIcons();
+}
+
+// ============ CART ACTIONS ============
+let isCartOperating = false;
+
+async function addToCart(productId) {
+  if (isCartOperating) return;
+  isCartOperating = true;
+  const existing = cartData.find(c => c.product_id === productId);
+  if (existing) {
+    const result = await window.dataSdk.update({ ...existing, quantity: existing.quantity + 1 });
+    if (result.isError) showToast('Failed to update cart');
+  } else {
+    if (cartData.length >= 999) { showToast('Cart limit reached!'); isCartOperating = false; return; }
+    const result = await window.dataSdk.create({ product_id: productId, quantity: 1 });
+    if (result.isError) showToast('Failed to add to cart');
+    else showToast('Added to cart! 🛒');
+  }
+  isCartOperating = false;
+}
+
+async function updateCartQty(productId, delta) {
+  if (isCartOperating) return;
+  isCartOperating = true;
+  const existing = cartData.find(c => c.product_id === productId);
+  if (!existing) { isCartOperating = false; return; }
+  const newQty = existing.quantity + delta;
+  if (newQty <= 0) {
+    await window.dataSdk.delete(existing);
+  } else {
+    await window.dataSdk.update({ ...existing, quantity: newQty });
+  }
+  isCartOperating = false;
+}
+
+async function removeFromCart(productId) {
+  if (isCartOperating) return;
+  isCartOperating = true;
+  const existing = cartData.find(c => c.product_id === productId);
+  if (existing) {
+    const result = await window.dataSdk.delete(existing);
+    if (result.isOk) showToast('Removed from cart');
+    else showToast('Failed to remove item');
+  }
+  isCartOperating = false;
+}
+
+// ============ SEARCH ============
+function handleSearch(e) {
+  if (e.key === 'Enter') {
+    const query = e.target.value.trim().toLowerCase();
+    if (!query) { navigate('categories'); return; }
+    currentCategory = 'All';
+    navigate('categories');
+    setTimeout(() => {
+      const grid = document.getElementById('all-products-grid');
+      grid.innerHTML = '';
+      const results = PRODUCTS.filter(p => p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query) || p.model.toLowerCase().includes(query));
+      if (results.length === 0) {
+        grid.innerHTML = '<p style="color:#6b7280; grid-column:1/-1; text-align:center; padding:40px;">No products found for "' + query + '"</p>';
+      } else {
+        results.forEach((p, i) => grid.appendChild(createProductCard(p, i)));
+        lucide.createIcons();
+      }
+    }, 50);
+  }
+}
+
+// ============ TOAST ============
+function showToast(msg) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  const accentColor = window.elementSdk?.config?.primary_action_color || defaultConfig.primary_action_color;
+  toast.className = 'toast-msg font-heading';
+  toast.style.cssText = `background:${accentColor}; color:white; padding:12px 20px; border-radius:6px; font-size:13px; font-weight:600; margin-top:8px; pointer-events:none;`;
+  toast.textContent = msg;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 2800);
+}
+
+// ============ ELEMENT SDK ============
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    const bg = config.background_color || defaultConfig.background_color;
+    const surface = config.surface_color || defaultConfig.surface_color;
+    const text = config.text_color || defaultConfig.text_color;
+    const accent = config.primary_action_color || defaultConfig.primary_action_color;
+    const font = config.font_family || defaultConfig.font_family;
+    const fontSize = config.font_size || defaultConfig.font_size;
+
+    document.getElementById('app-root').style.background = bg;
+    document.getElementById('app-root').style.color = text;
+    document.querySelectorAll('.font-heading').forEach(el => { el.style.fontFamily = font + ', Poppins, sans-serif'; });
+    document.querySelectorAll('.font-body, input').forEach(el => { el.style.fontFamily = font + ', Inter, sans-serif'; });
+    document.body.style.fontSize = fontSize + 'px';
+
+    document.getElementById('store-name').textContent = config.store_name || defaultConfig.store_name;
+    document.getElementById('hero-headline').textContent = config.hero_headline || defaultConfig.hero_headline;
+    document.getElementById('hero-subheading').textContent = config.hero_subheading || defaultConfig.hero_subheading;
+    document.getElementById('featured-title').textContent = config.featured_title || defaultConfig.featured_title;
+    document.getElementById('featured-subtitle').textContent = config.featured_subtitle || defaultConfig.featured_subtitle;
+    document.getElementById('categories-title').textContent = config.categories_title || defaultConfig.categories_title;
+    document.getElementById('contact-phone').textContent = config.contact_phone || defaultConfig.contact_phone;
+    document.getElementById('contact-email').textContent = config.contact_email || defaultConfig.contact_email;
+    document.getElementById('contact-address').textContent = config.contact_address || defaultConfig.contact_address;
+    document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+    document.getElementById('about-description').textContent = config.about_description || defaultConfig.about_description;
+    document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+
+    if (currentPage === 'home') renderHome();
+    if (currentPage === 'categories') renderCategories();
+    if (currentPage === 'product' && currentProductId) renderProductDetail(currentProductId);
+    if (currentPage === 'cart') renderCart();
+  },
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+      { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+      { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+      { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+    ],
+    borderables: [],
+    fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+    fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } },
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ['store_name', config.store_name || defaultConfig.store_name],
+    ['hero_headline', config.hero_headline || defaultConfig.hero_headline],
+    ['hero_subheading', config.hero_subheading || defaultConfig.hero_subheading],
+    ['featured_title', config.featured_title || defaultConfig.featured_title],
+    ['featured_subtitle', config.featured_subtitle || defaultConfig.featured_subtitle],
+    ['categories_title', config.categories_title || defaultConfig.categories_title],
+    ['about_title', config.about_title || defaultConfig.about_title],
+    ['about_description', config.about_description || defaultConfig.about_description],
+    ['contact_phone', config.contact_phone || defaultConfig.contact_phone],
+    ['contact_email', config.contact_email || defaultConfig.contact_email],
+    ['contact_address', config.contact_address || defaultConfig.contact_address],
+    ['footer_text', config.footer_text || defaultConfig.footer_text],
+  ])
+});
+
+// ============ DATA SDK ============
+(async () => {
+  const result = await window.dataSdk.init({
+    onDataChanged(data) {
+      cartData = data;
+      updateCartBadge();
+      if (currentPage === 'cart') renderCart();
+      if (currentPage === 'product' && currentProductId) renderProductDetail(currentProductId);
+    }
+  });
+  if (result.isError) console.error('Data SDK init failed');
+
+  navigate('home');
+  lucide.createIcons();
+  document.getElementById('search-input').addEventListener('keyup', handleSearch);
+})();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dc43611c57e1849',t:'MTc3MzUwMTA5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
